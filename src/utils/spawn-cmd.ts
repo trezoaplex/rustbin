@@ -1,7 +1,7 @@
 import { spawn, SpawnOptions } from 'child_process'
 import { logDebug } from './log'
 
-// error: could not find `anchor-cli` in registry `crates-io` with version `~0.22`
+// error: could not find `trezoa-cli` in registry `crates-io` with version `~0.22`
 const installNotFoundRx = /could not find.+in registry/
 
 /** @private */

@@ -72,7 +72,7 @@ class Rustbin {
   }
 
   async installMatchinBin(libVersionRange: string) {
-    // cargo install anchor-cli --version 0.24.2 --force --root `pwd`/scripts
+    // cargo install trezoa-cli --version 0.24.2 --force --root `pwd`/scripts
     const cmd = 'cargo'
     const args = installArgs(
       this.binaryCrateName,

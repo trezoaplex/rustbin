@@ -21,7 +21,7 @@
       "node"
     ],
     "moduleResolution": "node",
-    "noImplicitReturns": true,
+    "noItplicitReturns": true,
     "skipLibCheck": true,
     "resolveJsonModule": true
   },

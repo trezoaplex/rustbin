@@ -9,109 +9,109 @@ const ahJs = path.join(ah, 'js')
 const ahScriptsRoot = path.join(ahJs, 'scripts')
 const ahCargoToml = path.join(ahProgram, 'Cargo.toml')
 
-test('rustbin: checking anchor versions', async (t) => {
+test('rustbin: checking trezoa versions', async (t) => {
   const config: Omit<RustbinConfig, 'binaryName'> = {
     rootDir: ahScriptsRoot,
-    libName: 'anchor-lang',
+    libName: 'trezoa-lang',
     cargoToml: ahCargoToml,
   }
 
   {
-    const binaryName = 'anchor-0.19.0'
+    const binaryName = 'trezoa-0.19.0'
     const { satisfies, libVersion, binVersion } = await rustbinCheck({
       ...config,
       binaryName,
     })
     t.notOk(
       satisfies,
-      `anchor v${binVersion} does not satisfy anchor-lang: ${libVersion}`
+      `trezoa v${binVersion} does not satisfy trezoa-lang: ${libVersion}`
     )
   }
   {
-    const binaryName = 'anchor-0.24.2'
+    const binaryName = 'trezoa-0.24.2'
     const { satisfies, libVersion, binVersion } = await rustbinCheck({
       ...config,
       binaryName,
     })
     t.ok(
       satisfies,
-      `anchor v${binVersion} satisfies anchor-lang: ${libVersion}`
+      `trezoa v${binVersion} satisfies trezoa-lang: ${libVersion}`
     )
   }
   {
-    const binaryName = 'anchor-0.25.1'
+    const binaryName = 'trezoa-0.25.1'
     const { satisfies, libVersion, binVersion } = await rustbinCheck({
       ...config,
       binaryName,
     })
     t.notOk(
       satisfies,
-      `anchor v${binVersion} does not satisfy anchor-lang: ${libVersion}`
+      `trezoa v${binVersion} does not satisfy trezoa-lang: ${libVersion}`
     )
   }
   t.end()
 })
 
-test('rustbin: syncing anchor versions', async (t) => {
+test('rustbin: syncing trezoa versions', async (t) => {
   const config: Omit<RustbinConfig, 'binaryName'> = {
     rootDir: ahScriptsRoot,
-    libName: 'anchor-lang',
+    libName: 'trezoa-lang',
     cargoToml: ahCargoToml,
     dryRun: true,
   }
 
   {
-    const binaryName = 'anchor-0.19.0'
+    const binaryName = 'trezoa-0.19.0'
     const { cmd } = await rustbinMatch({
       ...config,
       binaryName,
     })
     t.match(
       cmd!,
-      /cargo install anchor-0.19.0 --version ~0.24.1 --force --root .+ah\/js\/scripts/
+      /cargo install trezoa-0.19.0 --version ~0.24.1 --force --root .+ah\/js\/scripts/
     )
   }
 
   {
-    const binaryName = 'anchor-0.24.2'
+    const binaryName = 'trezoa-0.24.2'
     const { cmd } = await rustbinMatch({
       ...config,
       binaryName,
     })
-    t.notOk(cmd, 'no command executed to sync to anchor-0.24.2')
+    t.notOk(cmd, 'no command executed to sync to trezoa-0.24.2')
   }
 
   {
-    const binaryName = 'anchor-0.25.1'
+    const binaryName = 'trezoa-0.25.1'
     const { cmd } = await rustbinMatch({
       ...config,
       binaryName,
     })
     t.match(
       cmd!,
-      /cargo install anchor-0.25.1 --version ~0.24.1 --force --root .+ah\/js\/scripts/
+      /cargo install trezoa-0.25.1 --version ~0.24.1 --force --root .+ah\/js\/scripts/
     )
   }
 })
 
-test('rustbin: syncing anchor version --locked', async (t) => {
+test('rustbin: syncing trezoa version --locked', async (t) => {
   const config: Omit<RustbinConfig, 'binaryName'> = {
     rootDir: ahScriptsRoot,
-    libName: 'anchor-lang',
+    libName: 'trezoa-lang',
     cargoToml: ahCargoToml,
     dryRun: true,
     locked: true,
   }
 
   {
-    const binaryName = 'anchor-0.19.0'
+    const binaryName = 'trezoa-0.19.0'
     const { cmd } = await rustbinMatch({
       ...config,
       binaryName,
     })
     t.match(
       cmd!,
-      /cargo install anchor-0.19.0 --version ~0.24.1 --locked --force --root .+ah\/js\/scripts/
+      /cargo install trezoa-0.19.0 --version ~0.24.1 --locked --force --root .+ah\/js\/scripts/
     )
   }
 })
